@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pawfect Breeds — Find Your Best Friend</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">🐾 <span class="brand-name">Pawfect Breeds</span></a>
+      <div class="header-actions">
+        <input id="search" class="search" type="search" placeholder="Search breeds, e.g. 'Husky'">
+        <a href="login.html" class="btn small">Log in</a>
+        <a href="register.html" class="btn small ghost">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <aside class="sidebar" aria-labelledby="filters-title">
+      <h3 id="filters-title">Filters</h3>
+
+      <label>Breed
+        <select id="breedFilter">
+          <option value="all">All</option>
+          <option value="labrador">Labrador</option>
+          <option value="german shepherd">German Shepherd</option>
+          <option value="golden retriever">Golden Retriever</option>
+          <option value="poodle">Poodle</option>
+          <option value="husky">Husky</option>
+        </select>
+      </label>
+
+      <label>Region
+        <select id="regionFilter">
+          <option value="all">All regions</option>
+          <option>Greater Accra</option>
+          <option>Kumasi</option>
+          <option>Tamale</option>
+          <option>Takoradi</option>
+        </select>
+      </label>
+
+      <label>Price Range (₵)
+        <div class="range-row">
+          <input id="minPrice" type="number" placeholder="Min">
+          <input id="maxPrice" type="number" placeholder="Max">
+        </div>
+      </label>
+
+      <label>Age
+        <select id="ageFilter">
+          <option value="all">All</option>
+          <option value="0-3">0–3 months</option>
+          <option value="3-6">3–6 months</option>
+          <option value="6-12">6–12 months</option>
+        </select>
+      </label>
+
+      <label>Temperament
+        <div class="traits-row">
+          <label><input type="checkbox" class="trait" value="family"> Good with children</label>
+          <label><input type="checkbox" class="trait" value="active"> Active</label>
+          <label><input type="checkbox" class="trait" value="calm"> Calm</label>
+          <label><input type="checkbox" class="trait" value="hypoallergenic"> Low shedding</label>
+        </div>
+      </label>
+
+      <label>Gender
+        <select id="genderFilter">
+          <option value="all">All</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </label>
+
+      <div class="sidebar-actions">
+        <button id="applyFilters" class="btn">Apply</button>
+        <button id="resetFilters" class="btn ghost">Reset</button>
+      </div>
+
+      <hr>
+
+      <nav class="side-links" aria-label="Site pages">
+        <a href="about.html">About</a>
+        <a href="buyer-advice.html">Buyer Advice</a>
+        <a href="standards.html">Breeder Standards</a>
+        <a href="delivery.html">Request Delivery</a>
+        <a href="payments.html">Payments</a>
+        <a href="ads.html">Ads (Jiji)</a>
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </aside>
+
+    <section class="listings" aria-labelledby="listings-title">
+      <div class="featured" id="featuredArea" aria-hidden="false"></div>
+
+      <div class="listings-header">
+        <h2 id="listings-title">Available Puppies</h2>
+        <div class="sort-row">
+          <select id="sort">
+            <option value="default">Sort by</option>
+            <option value="priceLow">Price: Low → High</option>
+            <option value="priceHigh">Price: High → Low</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="cards" class="grid" aria-live="polite"></div>
+
+      <div class="pagination">
+        <button id="prevPage" class="btn ghost">Previous</button>
+        <button id="nextPage" class="btn">Load More</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Pawfect Breeds</strong>
+        <p class="muted">Ethical choices. Happy homes.</p>
+      </div>
+      <div class="contact-quick">
+        <p>Ask our team: <a href="tel:+233208556472">+233 208 556 472</a></p>
+        <p>Email: <a href="mailto:teamcoders@gmail.com">teamcoders@gmail.com</a></p>
+        <p>Payment: Telecel Cash <strong>+233208556472</strong></p>
+      </div>
+    </div>
+    <p class="tiny center">© <span id="year"></span> Pawfect Breeds — Prices in Ghanaian Cedi (₵)</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

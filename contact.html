@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Contact — Pawfect Breeds</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html">🐾 Pawfect Breeds</a></div></header>
+  <main class="container">
+    <section style="max-width:720px;margin:auto;padding:1rem;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent)">
+      <h2>Contact our team</h2>
+      <p class="muted">Call or message us on <a href="tel:+233208556472">+233 208 556 472</a> or email <a href="mailto:teamcoders@gmail.com">teamcoders@gmail.com</a>.</p>
+
+      <form id="contactForm">
+        <label>Your name <input name="name" required></label>
+        <label>Email <input name="email" type="email" required></label>
+        <label>Message <textarea name="message" rows="4" required></textarea></label>
+        <div style="display:flex;gap:.5rem">
+          <button class="btn" type="submit">Send</button>
+          <a class="btn ghost" href="index.html">Back</a>
+        </div>
+      </form>
+      <div id="cmsg" class="muted tiny" style="margin-top:.6rem"></div>
+    </section>
+  </main>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const obj = { name:fd.get('name'), email:fd.get('email'), message:fd.get('message'), time:new Date().toISOString() };
+      const arr = JSON.parse(localStorage.getItem('pb_contacts')||'[]'); arr.push(obj); localStorage.setItem('pb_contacts', JSON.stringify(arr));
+      document.getElementById('cmsg').textContent = "Thanks — we'll respond to " + obj.email + " soon.";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

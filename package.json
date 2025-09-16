@@ -1,0 +1,21 @@
+{
+  "name": "pawfect-breeds",
+  "version": "1.0.0",
+  "description": "A marketplace for connecting puppy buyers with reputable breeders",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "keywords": [
+    "dogs",
+    "puppies",
+    "marketplace",
+    "ghana"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

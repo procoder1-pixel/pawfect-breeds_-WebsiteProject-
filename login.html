@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Login — Pawfect Breeds</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html">🐾 Pawfect Breeds</a></div></header>
+  <main class="container">
+    <section style="max-width:480px;margin:auto;padding:1rem;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);border-radius:10px">
+      <h2>Log in</h2>
+      <form id="loginForm">
+        <label>Email <input name="email" type="email" required></label>
+        <label>Password <input name="password" type="password" required></label>
+        <div style="display:flex;gap:.5rem">
+          <button class="btn" type="submit">Log in</button>
+          <a class="btn ghost" href="register.html">Create account</a>
+        </div>
+      </form>
+      <div id="loginMsg" class="muted tiny" style="margin-top:.6rem"></div>
+    </section>
+  </main>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const email = fd.get('email'), pass = fd.get('password');
+      const res = window.loginUser ? window.loginUser(email, pass) : { success:false, message:'App not loaded' };
+      const m = document.getElementById('loginMsg');
+      if(res.success){ m.textContent='Logged in. Redirecting...'; setTimeout(()=>location.href='index.html',800); }
+      else m.textContent='Invalid credentials.';
+    });
+  </script>
+</body>
+</html>

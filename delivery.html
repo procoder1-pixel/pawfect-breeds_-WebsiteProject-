@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Request Delivery — Pawfect Breeds</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html">🐾 Pawfect Breeds</a></div></header>
+  <main class="container">
+    <section style="max-width:720px;margin:auto;padding:1rem;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);border-radius:10px">
+      <h2>Request Delivery / Reserve Listing</h2>
+      <p class="muted">We will contact you to confirm delivery & fees. Please ensure your phone is reachable.</p>
+
+      <form id="deliveryForm">
+        <label>Your full name <input name="name" required></label>
+        <label>Phone <input name="phone" required placeholder="+233..."></label>
+        <label>Address <input name="address" required></label>
+        <label>Preferred delivery date <input name="date" type="date" required></label>
+        <label>Notes <textarea name="notes" rows="3" placeholder="Any special instructions"></textarea></label>
+        <div style="display:flex;gap:.5rem;margin-top:.6rem">
+          <button class="btn" type="submit">Send Request</button>
+          <a class="btn ghost" href="index.html">Back to listings</a>
+        </div>
+      </form>
+
+      <div id="deliveryMsg" class="muted tiny" style="margin-top:.6rem"></div>
+
+      <hr>
+      <h3>Chosen listing</h3>
+      <div id="chosenListing" class="muted tiny"></div>
+    </section>
+  </main>
+
+  <script>
+    // show chosen listing if reserved
+    const listingId = sessionStorage.getItem('pb_reserve');
+    const data = window.pb_data || [];
+    const chosen = data.find(x => String(x.id) === listingId);
+    const chosenEl = document.getElementById('chosenListing');
+    if(chosen) chosenEl.textContent = `${chosen.name} — ${chosen.breed} — ₵${chosen.price}`;
+
+    document.getElementById('deliveryForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const req = {
+        name: fd.get('name'),
+        phone: fd.get('phone'),
+        address: fd.get('address'),
+        date: fd.get('date'),
+        notes: fd.get('notes'),
+        listingId: listingId || null,
+        time: new Date().toISOString()
+      };
+      const arr = JSON.parse(localStorage.getItem('pb_deliveries') || '[]');
+      arr.push(req);
+      localStorage.setItem('pb_deliveries', JSON.stringify(arr));
+      document.getElementById('deliveryMsg').textContent = 'Delivery request sent. Our team will contact you on ' + req.phone + ' or ' + 'teamcoders@gmail.com';
+      setTimeout(()=>location.href='index.html',2000);
+    });
+  </script>
+</body>
+</html>

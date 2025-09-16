@@ -1,0 +1,74 @@
+:root{
+  --bg:#0b0c10; --card:#11131a; --muted:#a6adbb; --text:#eef2ff;
+  --brand:#7c5cff; --brand-2:#00d4ff; --ring:rgba(124,92,255,.45);
+  --radius:12px; --shadow:0 8px 24px rgba(0,0,0,.35);
+  --surface:#0f1720;
+}
+
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:
+ radial-gradient(1000px 600px at 10% -20%, rgba(69,197,78,0.06), transparent 60%),
+ var(--bg);line-height:1.5}
+
+.container{width:min(1200px,92%);margin-inline:auto;padding:1rem}
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* header */
+.site-header{background:linear-gradient(90deg,rgba(11,12,16,.6), rgba(11,12,16,.3));border-bottom:1px solid rgba(124,92,255,.08)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:.8rem}
+.brand{display:flex;gap:.6rem;align-items:center}
+.brand-name{font-weight:800}
+.header-actions{display:flex;gap:.6rem;align-items:center}
+.search{padding:.5rem .7rem;border-radius:10px;border:1px solid rgba(255,255,255,.06);background:#0b0c10;color:var(--text)}
+
+/* layout */
+.layout{display:grid;grid-template-columns:280px 1fr;gap:1rem;margin-top:1rem}
+.sidebar{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));padding:1rem;border-radius:12px;border:1px solid rgba(255,255,255,.04)}
+.sidebar h3{margin-top:0}
+label{display:block;font-weight:600;margin:0.8rem 0}
+.range-row{display:flex;gap:.5rem}
+.range-row input{flex:1;padding:.45rem;border-radius:8px;border:1px solid rgba(255,255,255,.06);background:#0b0c10;color:var(--text)}
+.sidebar-actions{display:flex;gap:.5rem;margin-top:.5rem}
+.side-links{display:flex;flex-direction:column;gap:.45rem;margin-top:1rem}
+.side-links a{padding:.45rem;border-radius:8px;text-decoration:none;color:var(--text);background:transparent;border:1px solid rgba(255,255,255,.02)}
+
+/* listings */
+.listings{background:transparent}
+.listings-header{display:flex;justify-content:space-between;align-items:center}
+.sort-row select{padding:.4rem;border-radius:8px;background:#0b0c10;border:1px solid rgba(255,255,255,.06);color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:1rem}
+.card{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.05);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.card-media{position:relative;height:180px;background:#151826}
+.card-media img{width:100%;height:100%;object-fit:cover;display:block}
+.card-body{padding:1rem}
+.card-body h3{margin:.1rem 0 .35rem}
+.price{font-weight:800;color:var(--brand)}
+.badge{position:absolute;right:.7rem;top:.7rem;background:#0b0c10;padding:.3rem .6rem;border-radius:8px;border:1px solid rgba(255,255,255,.08)}
+.badge.verified{right:auto;left:.7rem;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0b0c10;padding:.2rem .5rem;font-weight:700}
+
+/* buttons */
+.btn{display:inline-block;padding:.55rem .75rem;border-radius:10px;font-weight:700;border:1px solid transparent;cursor:pointer;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0b0c10}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.06);color:var(--text)}
+.btn.small{padding:.3rem .5rem;border-radius:8px;font-weight:600}
+
+/* footer */
+.site-footer{margin-top:1.5rem;border-top:1px solid rgba(255,255,255,.04);padding-top:1rem}
+.footer-inner{display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.muted{color:var(--muted)}
+.tiny{font-size:.85rem}
+.center{text-align:center}
+
+/* featured */
+.featured{display:block;margin-bottom:1rem;padding:1rem;border-radius:12px;border:1px solid rgba(255,255,255,.04);background:linear-gradient(90deg, rgba(124,92,255,.06), rgba(0,212,255,.03))}
+
+/* pagination */
+.pagination{display:flex;gap:.5rem;justify-content:center;margin:1rem 0}
+
+/* responsive */
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;padding-bottom:2rem}
+  .sidebar{order:2}
+  .listings{order:1}
+  .header-actions{flex-direction:column;align-items:flex-end;gap:.5rem}
+}

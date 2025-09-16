@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Register — Pawfect Breeds</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html">🐾 Pawfect Breeds</a></div></header>
+  <main class="container">
+    <section style="max-width:540px;margin:auto;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);padding:1rem;border-radius:10px">
+      <h2>Create an account</h2>
+      <form id="regForm">
+        <label>Full name <input name="name" required></label>
+        <label>Email <input name="email" type="email" required></label>
+        <label>Password <input name="password" type="password" required></label>
+        <div style="display:flex;gap:.5rem">
+          <button class="btn" type="submit">Create account</button>
+          <a href="login.html" class="btn ghost" style="align-self:center">Already have account</a>
+        </div>
+      </form>
+      <div id="regMsg" class="muted tiny" style="margin-top:.6rem"></div>
+    </section>
+  </main>
+  <script>
+    document.getElementById('regForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const user = { name: fd.get('name'), email: fd.get('email'), password: fd.get('password')};
+      const res = window.registerUser ? window.registerUser(user) : { success:false, message:'App not loaded' };
+      const m = document.getElementById('regMsg');
+      if(res.success){ m.textContent='Account created. You can now log in.'; setTimeout(()=>location.href='login.html',1200); }
+      else { m.textContent = res.message || 'Failed to register'; }
+    });
+  </script>
+</body>
+</html>
